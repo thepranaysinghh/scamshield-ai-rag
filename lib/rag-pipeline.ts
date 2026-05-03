@@ -89,7 +89,9 @@ function retrieveContext(query: string, topK = 4): RetrievedContext {
   const chunks = retrievedDocs.map(
     (doc) => `[${doc.category}] ${doc.title}:\n${doc.content}`
   );
-  const topCategories = [...new Set(retrievedDocs.map((d) => d.category))];
+  const topCategories = Array.from(
+  new Set(retrievedDocs.map((d) => d.category))
+);
   const maxRiskWeight = Math.max(...retrievedDocs.map((d) => d.riskWeight), 0);
 
   return { chunks, topCategories, maxRiskWeight, retrievedDocs };
@@ -438,7 +440,7 @@ function heuristicMessage(text: string, ctx: RetrievedContext): MessageAnalysisR
     scamType,
     reasons:   reasons.slice(0, 4),
     suggestedAction: ACTIONS[scamType],
-    detectedKeywords: [...new Set(detectedKeywords)].slice(0, 6),
+    detectedKeywords: Array.from(new Set(detectedKeywords)).slice(0, 6),
   };
 }
 

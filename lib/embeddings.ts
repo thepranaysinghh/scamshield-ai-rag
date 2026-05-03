@@ -54,13 +54,13 @@ function buildIDF(docs: string[][]): Map<string, number> {
 
   for (const tokens of docs) {
     const seen = new Set(tokens);
-    for (const t of seen) {
+    for (const t of Array.from(seen)) {
       df.set(t, (df.get(t) ?? 0) + 1);
     }
   }
 
   const idf = new Map<string, number>();
-  for (const [term, count] of df.entries()) {
+  for (const [term, count] of Array.from(df.entries())) {
     idf.set(term, Math.log((N + 1) / (count + 1)) + 1); // smoothed IDF
   }
   return idf;
