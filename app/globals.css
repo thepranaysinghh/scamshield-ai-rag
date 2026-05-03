@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-space-mono: 'Space Mono', monospace;
+  --font-syne: 'Syne', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(0, 200, 255, 0.2);
+    color: #00c8ff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #06080f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e3052;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #243a60;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    background: rgba(19, 28, 46, 0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(30, 48, 82, 0.8);
+    border-radius: 16px;
+  }
+
+  .glass-card-sm {
+    background: rgba(19, 28, 46, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(30, 48, 82, 0.8);
+    border-radius: 12px;
+  }
+
+  /* Cyber Grid Background */
+  .cyber-grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0, 200, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 200, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    background: linear-gradient(135deg, #00c8ff, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Neon Glow Button */
+  .btn-primary {
+    background: linear-gradient(135deg, #0091ff, #7c3aed);
+    color: white;
+    border: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0, 145, 255, 0.3);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Risk Score Ring */
+  .risk-ring {
+    filter: drop-shadow(0 0 8px var(--ring-color, #00c8ff));
+    transition: stroke-dasharray 1s ease;
+  }
+
+  /* Input Cyber Style */
+  .cyber-input {
+    background: rgba(13, 17, 23, 0.9);
+    border: 1px solid rgba(30, 48, 82, 0.9);
+    color: #e8edf5;
+    transition: border-color 0.2s;
+  }
+
+  .cyber-input:focus {
+    border-color: #0091ff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 145, 255, 0.1);
+  }
+
+  /* Pulse dot */
+  .pulse-dot {
+    animation: pulse-glow 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* Tab Active State */
+  .tab-active {
+    background: rgba(25, 34, 54, 0.9);
+    border: 1px solid rgba(36, 58, 96, 0.9);
+    color: #e8edf5;
+  }
+
+  /* Badge Variants */
+  .badge-safe {
+    background: rgba(0, 230, 118, 0.12);
+    color: #00e676;
+    border: 1px solid rgba(0, 230, 118, 0.25);
+  }
+
+  .badge-unknown {
+    background: rgba(255, 214, 0, 0.1);
+    color: #ffd600;
+    border: 1px solid rgba(255, 214, 0, 0.2);
+  }
+
+  .badge-suspicious {
+    background: rgba(255, 109, 0, 0.1);
+    color: #ff6d00;
+    border: 1px solid rgba(255, 109, 0, 0.2);
+  }
+
+  .badge-highrisk {
+    background: rgba(255, 23, 68, 0.12);
+    color: #ff1744;
+    border: 1px solid rgba(255, 23, 68, 0.2);
+  }
+
+  /* Loading Skeleton */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(30, 48, 82, 0.4) 25%,
+      rgba(36, 58, 96, 0.6) 50%,
+      rgba(30, 48, 82, 0.4) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+    border-radius: 6px;
+  }
+
+  /* Scan Line Effect */
+  .scan-line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-line::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0, 200, 255, 0.4), transparent);
+    animation: scan 2s ease-in-out infinite;
+  }
+
+  @keyframes scan {
+    0% { top: -5%; }
+    100% { top: 105%; }
+  }
+}
+
+/* Framer Motion Helpers */
+.fade-up-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.fade-up-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
